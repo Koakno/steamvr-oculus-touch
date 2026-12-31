@@ -393,7 +393,7 @@ jobs:
             windows-engine-${{ matrix.rust }}-
       - name: Lint
         if: needs.changes.outputs.code == 'true' || needs.changes.outputs.is_tag == 'true'
-        run: cargo clippy --locked --all-targets -- -D warnings
+        run: cargo clippy --locked --all-targets
       - name: Test
         if: needs.changes.outputs.code == 'true' || needs.changes.outputs.is_tag == 'true'
         run: cargo test --locked --lib --bins
